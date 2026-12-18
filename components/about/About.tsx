@@ -10,7 +10,7 @@ import styles from "./About.module.css";
 const paragraphs = [
   "I started on the web and kept going down the stack: components, then the servers behind them, then the databases behind those. Along the way the question changed from “which library does this?” to “what is this library actually doing?” I'd rather understand a request's whole path than paste in a fix I can't explain.",
   "Language models pulled me further in. Building retrieval pipelines — chunking audio, embedding text, deciding what context a model gets to see — turned out to be ordinary engineering with unusual failure modes, and I enjoy it for exactly that reason.",
-  "Data is where I'm heading next. Most of what I build produces or consumes data, so I'm learning to analyse it properly: SQL, pandas, exploratory analysis, and enough statistics to tell a real pattern from noise.",
+  "Now I do it in production. At Fluvina I work on MobiHealth, a healthcare platform where a double-booked slot or a missing consent record is a real problem for a real clinic. Next, I'm going deeper into AI infrastructure: the systems that serve, evaluate and run models reliably.",
 ];
 
 export function About() {
@@ -53,7 +53,15 @@ export function About() {
                   <p className={styles.entryTitle}>{e.title}</p>
                   <p className={styles.org}>{e.org}</p>
                 </div>
-                <Text value={e.body} as="p" className={styles.entryBody} />
+                {e.points ? (
+                  <ul className={styles.entryPoints} role="list">
+                    {e.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  e.body && <Text value={e.body} as="p" className={styles.entryBody} />
+                )}
               </Reveal>
             ))}
           </ol>

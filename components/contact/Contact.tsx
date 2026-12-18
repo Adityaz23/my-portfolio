@@ -1,6 +1,5 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { profile, social } from "@/data/profile";
-import { showDrafts } from "@/data/types";
 import { SocialIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/animations/Reveal";
 import { EmailCopy } from "./EmailCopy";
@@ -27,24 +26,39 @@ export function Contact() {
           <div className={styles.primary}>
             <p className={styles.lede}>
               I&apos;m open to roles, collaborations and good technical conversations — full-stack, LLM systems or
-              data.
+              AI infrastructure.
             </p>
             {profile.email ? (
-              <EmailCopy email={profile.email} />
+              <>
+                <EmailCopy email={profile.email} />
+                <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className={styles.secondary}>
+                  <span className={styles.secondaryText}>Or message me on LinkedIn</span>
+                  <ArrowUpRight size={20} aria-hidden="true" />
+                </a>
+              </>
             ) : (
               <div className={styles.email}>
                 <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className={styles.emailLink}>
                   Message me on LinkedIn
                 </a>
                 <p className={styles.fallback}>The quickest way to reach me.</p>
-                {showDrafts && (
-                  <span className="draft-note">Set profile.email in data/profile.ts to show your address here.</span>
-                )}
               </div>
             )}
           </div>
 
           <ul className={styles.channels} role="list">
+            {profile.email && (
+              <li>
+                <a href={`mailto:${profile.email}`} className={styles.channel}>
+                  <span className={styles.channelIcon} aria-hidden="true">
+                    <Mail size={18} />
+                  </span>
+                  <span className={styles.channelName}>Email</span>
+                  <span className={`${styles.channelHandle} ${styles.channelHandleLong}`}>{profile.email}</span>
+                  <ArrowUpRight size={18} className={styles.channelArrow} aria-hidden="true" />
+                </a>
+              </li>
+            )}
             {profile.socials.map((s) => (
               <li key={s.id}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" className={styles.channel}>
@@ -58,7 +72,7 @@ export function Contact() {
               </li>
             ))}
             <li>
-              <a href={profile.resume} download className={styles.channel}>
+              <a href={profile.resume.href} download={profile.resume.fileName} className={styles.channel}>
                 <span className={styles.channelIcon} aria-hidden="true">
                   <ArrowDown size={18} />
                 </span>

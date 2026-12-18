@@ -1,28 +1,67 @@
+/* ==================================================================
+   Header. At the top: a full-width bar. Past ~100px: the same nav
+   condenses into a centred floating pill (a Motion layout animation).
+   ================================================================== */
 .bar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
   height: var(--nav-h);
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color var(--dur) var(--ease-out),
-    border-color var(--dur) var(--ease-out),
-    backdrop-filter var(--dur) var(--ease-out);
+  pointer-events: none; /* the pill's sides must not block the page */
+  transition: color var(--dur) var(--ease-out);
 }
 
-.scrolled {
-  background-color: rgb(243 239 229 / 0.88);
-  border-bottom-color: var(--rule);
-  backdrop-filter: blur(10px) saturate(1.2);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+/* Full-width backdrop for the bar state once the page has moved:
+   opaque enough that headings don't ghost through. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(243 239 229 / 0.94);
+  /* Prefixed first: the CSS minifier keeps only the last of the pair. */
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--rule);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
 }
+.backdrop::before { opacity: 1; }
+.condensed::before { opacity: 0; transition-duration: var(--dur-fast); }
 
 .inner {
-  height: 100%;
+  position: relative;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 2rem;
+  width: 100%;
+  max-width: var(--max);
+  height: var(--nav-h);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: background-color 250ms var(--ease-out), border-color 250ms var(--ease-out);
 }
+
+.pill {
+  width: fit-content;
+  height: 3.25rem;
+  margin-top: 0.75rem;
+  padding-inline: 0.45rem 0.4rem;
+  gap: 1.75rem;
+  background-color: rgb(243 239 229 / 0.9);
+  border-color: var(--rule);
+  /* Prefixed first: the CSS minifier keeps only the last of the pair. */
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.brand {
+  display: flex;
+  margin-right: auto;
+}
+.pill .brand { margin-right: 0; }
 
 /* Wordmark: monogram in a ruled box, then the name in serif */
 .wordmark {
@@ -56,6 +95,7 @@
   display: flex;
   gap: 1.75rem;
 }
+.pill .links { gap: 1.4rem; }
 
 .link {
   position: relative;
@@ -96,6 +136,15 @@
 }
 .resume:hover,
 .resume:focus-visible { background: var(--ink); color: var(--cream); }
+.pill .resume {
+  height: 2.35rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.pill .resume:hover,
+.pill .resume:focus-visible { background: var(--olive-deep); border-color: var(--olive-deep); }
+.pill .mark { border-radius: 999px; padding: 0 0.6rem; }
 
 .menuButton {
   display: none;
@@ -156,8 +205,31 @@
   .links,
   .resume { display: none; }
   .menuButton { display: inline-grid; }
+
+  /* Phone: an inset pill that keeps the name and the menu. */
+  .pill {
+    width: calc(100% - 1rem);
+    margin-top: 0.5rem;
+    padding-inline: 0.5rem 0.35rem;
+  }
+  .pill .brand { margin-right: auto; }
+  .pill .menuButton { margin-right: 0; }
 }
 
 @media (max-width: 380px) {
   .wordName { display: none; }
 }
+
+/* ---------- Dimmed: while the interlude has the lights down ----------
+   The page sets html[data-leap-dim]; bar and pill swap to ink so they never glare.
+   Skipped while the mobile sheet is open, which stays cream. */
+:global(html[data-leap-dim]) .bar:not([data-open]) {
+  --ink: #f3efe5;
+  --cream: #171713;
+  --muted-strong: #a9a596;
+  --rule: rgb(243 239 229 / 0.14);
+  --olive-deep: #a9b07f;
+  color: var(--ink);
+}
+:global(html[data-leap-dim]) .bar:not([data-open])::before { background: rgb(23 23 19 / 0.8); }
+:global(html[data-leap-dim]) .bar:not([data-open]) .pill { background-color: rgb(23 23 19 / 0.78); }

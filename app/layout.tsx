@@ -27,7 +27,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = `${profile.name} — Full-stack & AI / LLM engineer`;
+const title = `${profile.name} — ${profile.headline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -37,12 +37,14 @@ export const metadata: Metadata = {
   creator: profile.name,
   keywords: [
     "Aditya Kumar Soni",
-    "full-stack developer",
-    "LLM engineer",
-    "RAG",
-    "Next.js",
+    "full-stack engineer",
+    "AI engineer",
+    "LLM applications",
+    "healthcare software",
+    "React",
     "TypeScript",
-    "data analytics",
+    "FastAPI",
+    "PostgreSQL",
     "India",
   ],
   openGraph: {

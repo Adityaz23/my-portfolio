@@ -1,4 +1,4 @@
-import { categories, projects } from "@/data/projects";
+import { visibleCategories, visibleProjects } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WorkExplorer } from "./WorkExplorer";
 
@@ -12,7 +12,7 @@ export function WorkSection() {
             Diagrams show the real pipeline of each system.
           </p>
         </SectionHeader>
-        <WorkExplorer categories={categories} projects={projects} />
+        <WorkExplorer categories={visibleCategories} projects={visibleProjects} />
       </div>
     </section>
   );

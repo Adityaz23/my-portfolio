@@ -63,14 +63,12 @@ export function ProjectCard({ project }: { project: Project }) {
               Read case study <ArrowRight size={15} className={styles.readArrow} />
             </span>
             <span className={styles.ext}>
-              {project.repo ? (
+              {project.repo && (
                 <a href={project.repo} target="_blank" rel="noopener noreferrer" className={styles.extLink}>
                   <GitHubIcon size={14} />
                   Code
                   <span className="visually-hidden"> for {project.title} on GitHub</span>
                 </a>
-              ) : (
-                <span className={styles.pending}>Repository soon</span>
               )}
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener noreferrer" className={styles.extLink}>

@@ -6,9 +6,16 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p className={styles.name}>
-          © <Year /> {profile.name}
-        </p>
+        <div className={styles.name}>
+          <p>
+            © <Year /> {profile.name}
+          </p>
+          {profile.email && (
+            <a href={`mailto:${profile.email}`} className={`draw-underline ${styles.email}`}>
+              {profile.email}
+            </a>
+          )}
+        </div>
         <ul className={styles.links} role="list">
           {profile.socials.map((s) => (
             <li key={s.id}>
