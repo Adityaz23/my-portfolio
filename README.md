@@ -38,7 +38,8 @@ data/           ← all content lives here
   types.ts          the `draft()` helper
 lib/            small helpers (cn, easing, tab-switch event)
 public/
-  resume.pdf        placeholder — replace it
+  Aditya-Kumar-Soni-Resume.pdf   the résumé (path set in data/profile.ts → resume)
+  video/            interlude video, posters and soundtrack
   projects/         put screenshots here
 ```
 
@@ -51,12 +52,12 @@ Anything not yet known is written as `draft("what to write here")`.
 
 ## Before you deploy — checklist
 
-1. `public/resume.pdf` — replace with your real résumé.
-2. `data/profile.ts` — set `email` (contact switches from LinkedIn to your address automatically) and `siteUrl` (used for SEO, sitemap, Open Graph).
-3. `data/projects.ts`
-   - Realtime Chat and Doctor & Receptionist: add `repo` URLs once confirmed (the cards say "Repository soon" until then). Confirm the chat app's status and how messages are delivered in real time.
-   - Doctor & Receptionist: add the frontend stack and database.
-   - Books: name the dataset and embedding model on its plate.
+1. Résumé: replace `public/Aditya-Kumar-Soni-Resume.pdf` (keep the name, or change `resume` in `data/profile.ts`).
+2. Site URL: set the `NEXT_PUBLIC_SITE_URL` environment variable in the host's build settings (Cloudflare Pages or AWS Amplify) to the final domain. Without it, the platform's default URL is used where it can be detected; see `resolveSiteUrl` in `data/profile.ts`.
+3. Hidden sections: a work category shows only while its `visible` is true in `data/projects.ts` (Data is hidden; an AI Infrastructure slot is commented there).
+4. `data/projects.ts`
+   - Realtime Chat and Doctor & Receptionist: add `repo` URLs once confirmed (cards show no code link until then). Confirm the chat app's stack and how messages are delivered in real time.
+   - Doctor & Receptionist: add the frontend stack and database (and a "Data" step on its plate).
    - Fill the `draft(...)` sections — motivation, challenges, solutions, learnings. Only add results you've measured.
    - Add `year` to each project.
 4. `data/experience.ts` — Fluvina start date and responsibilities; education entry.

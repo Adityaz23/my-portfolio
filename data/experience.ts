@@ -1,35 +1,54 @@
-import { draft, type Copy } from "./types";
+import type { Copy } from "./types";
 
 export interface TimelineEntry {
   period: Copy;
   title: string;
   org: string;
-  body: Copy;
+  /** A short paragraph… */
+  body?: Copy;
+  /** …or 2–3 tight bullets (action verb + what + tech). */
+  points?: string[];
   current?: boolean;
   /** Entire entry is a placeholder: shown in dev only. */
   draftEntry?: boolean;
 }
 
+/** Newest first. Keep it in step with the résumé — recruiters cross-check. */
 export const timeline: TimelineEntry[] = [
   {
-    period: draft("Start month and year — e.g. “Jun 2026 – Present”"),
+    period: "Oct 2026 – Present",
     title: "Software Development Intern",
-    org: "Fluvina",
-    body: draft("Two or three lines on what you work on and what you've shipped. Only what you're comfortable sharing."),
+    org: "Fluvina · MobiHealth",
+    points: [
+      "Building a multi-tenant US dental EHR in React, TypeScript, FastAPI and PostgreSQL, including consent tracking and periodontal charting; production deploys from my branch.",
+      "Built AI SOAP notes on the OpenAI API that turn clinician dictation into structured notes; now extending voice input to hands-free perio charting.",
+      "Delivered the first two phases of claims and billing; now integrating Fidara Health's claims engine through APIs and HTTPS webhooks.",
+    ],
     current: true,
+  },
+  {
+    period: "Dec 2025 – Mar 2026",
+    title: "Teaching Assistant, Backend Node.js",
+    org: "PS Softech",
+    body: "Led Node.js training for 400+ developers on REST APIs, database design, async programming and error handling; ran code reviews and taught Docker and CI/CD with GitHub Actions.",
+  },
+  {
+    period: "Aug – Oct 2025",
+    title: "Web Developer Intern",
+    org: "Indo-German Express",
+    body: "Reduced page-load failures by 20% by fixing API response handling and frontend rendering defects; built 3+ full-stack features connecting React to REST APIs, including OAuth login and unit tests.",
   },
   {
     period: "Ongoing",
     title: "Independent projects",
     org: "Self-directed",
-    body: "Video Transcriber and Books on the LLM side; a realtime chat app and a doctor–receptionist app on the full-stack side. The data-analysis shelf is next.",
+    body: "Video Transcriber and Books on the LLM side; a realtime chat app and a doctor–receptionist app on the full-stack side. AI infrastructure work is next.",
   },
   {
-    period: draft("Years"),
-    title: "Education",
-    org: "Add your institution",
-    body: draft("Degree, institution, and anything relevant you studied."),
-    draftEntry: true,
+    period: "2021 – 2025",
+    title: "B.Tech, Computer Science & Engineering",
+    org: "ITM University, Gwalior",
+    body: "CGPA 7.89. Placed 8th of 65+ teams at Smart India Hackathon with a working prototype built in 36 hours.",
   },
 ];
 
@@ -52,10 +71,10 @@ export const principles: { title: string; body: string }[] = [
   },
   {
     title: "Honest about scale",
-    body: "My work is personal-project and internship scale. I study system design deliberately — load, failure, data modelling — rather than claiming experience I don't have.",
+    body: "My production work is at internship scale. I study system design deliberately — load, failure, data modelling — rather than claiming experience I don't have.",
   },
   {
     title: "Know where a number came from",
-    body: "Learning analysis is partly about this: a metric is only useful if you understand how it was produced and what it leaves out.",
+    body: "A metric is only useful if you understand how it was produced and what it leaves out. I'd rather quote fewer numbers and stand behind each one.",
   },
 ];

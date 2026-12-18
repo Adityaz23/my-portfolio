@@ -8,13 +8,16 @@ interface Props {
   children: ReactNode;
   variant?: "solid" | "outline";
   icon?: ReactNode;
-  download?: boolean;
+  /** true, or a filename to save as. Downloads instead of navigating. */
+  download?: boolean | string;
+  /** Open in a new tab (e.g. a PDF). External links always do. */
+  newTab?: boolean;
   className?: string;
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 
 /** The site's only button shape. Arrow/icon nudges on hover. */
-export function ButtonLink({ href, children, variant = "solid", icon, download, className, onClick }: Props) {
+export function ButtonLink({ href, children, variant = "solid", icon, download, newTab, className, onClick }: Props) {
   const cls = cn(styles.button, styles[variant], className);
   const inner = (
     <>
@@ -23,13 +26,15 @@ export function ButtonLink({ href, children, variant = "solid", icon, download, 
     </>
   );
 
-  if (isExternal(href) || download) {
+  if (isExternal(href) || download || newTab) {
     return (
       <a
         href={href}
         className={cls}
         onClick={onClick}
-        {...(download ? { download: "" } : { target: "_blank", rel: "noopener noreferrer" })}
+        {...(download
+          ? { download: typeof download === "string" ? download : "" }
+          : { target: "_blank", rel: "noopener noreferrer" })}
       >
         {inner}
       </a>

@@ -81,15 +81,14 @@ export function CaseStudy({ project }: { project: Project }) {
               <dt>Stack</dt>
               <dd>{project.stack.join(", ")}</dd>
             </div>
+            {(project.repo || project.demo) && (
             <div>
               <dt>Links</dt>
               <dd className={styles.links}>
-                {project.repo ? (
+                {project.repo && (
                   <a href={project.repo} target="_blank" rel="noopener noreferrer">
                     <GitHubIcon size={14} /> <span className="draw-underline">Repository</span>
                   </a>
-                ) : (
-                  <span className={styles.pending}>Repository link coming soon</span>
                 )}
                 {project.demo && (
                   <a href={project.demo} target="_blank" rel="noopener noreferrer">
@@ -98,6 +97,7 @@ export function CaseStudy({ project }: { project: Project }) {
                 )}
               </dd>
             </div>
+            )}
           </dl>
         </header>
 

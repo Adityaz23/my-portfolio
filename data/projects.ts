@@ -12,6 +12,8 @@ export interface Category {
   /** Used in the hero index and on cards. */
   short: string;
   blurb: string;
+  /** false hides the tab, its hero index line and its projects. Nothing is deleted. */
+  visible: boolean;
 }
 
 export const categories: Category[] = [
@@ -21,6 +23,7 @@ export const categories: Category[] = [
     short: "Software",
     blurb:
       "Full-stack applications: interfaces, APIs, validation, databases and the plumbing between them.",
+    visible: true,
   },
   {
     id: "ai",
@@ -28,13 +31,30 @@ export const categories: Category[] = [
     short: "AI / LLM",
     blurb:
       "Retrieval pipelines, embeddings and model integrations — LLMs treated as one component in a larger system.",
+    visible: true,
   },
+  /*
+   * Slot: AI Infrastructure — takes the third tab, where Data was.
+   * To add it: put "ai-infra" in CategoryId above and in isCategoryId (lib/work-tab.ts),
+   * uncomment this entry, add projects with category: "ai-infra", and add its hero
+   * index line in app/page.tsx.
+   *
+   * {
+   *   id: "ai-infra",
+   *   label: "AI Infrastructure",
+   *   short: "AI infra",
+   *   blurb: "Serving, evaluating and operating models: the systems around the model.",
+   *   visible: true,
+   * },
+   */
   {
     id: "data",
     label: "Data Science / Analytics",
     short: "Data",
     blurb:
       "SQL, Python and exploratory analysis. This shelf is being filled as I work through real datasets.",
+    // Hidden for now. Set to true to bring the tab, its hero line and its slots back.
+    visible: false,
   },
 ];
 
@@ -166,7 +186,7 @@ export const projects: Project[] = [
     repo: "https://github.com/Adityaz23/books",
     demo: null, // TODO: add a Hugging Face Space link if you deploy it
     pipeline: [
-      { stage: "Book data", tool: draftTool("dataset") },
+      { stage: "Book data", tool: "6,144 books" },
       { stage: "Embed", tool: "Hugging Face" },
       { stage: "Store & search", tool: "ChromaDB" },
       { stage: "Respond", tool: "Groq LLM" },
@@ -187,7 +207,10 @@ export const projects: Project[] = [
       section("implementation", [draft("Describe how text for each book is prepared before embedding, and how a query flows through.")]),
       section("challenges", [draft("What was hard?")]),
       section("solutions", [draft("How did you solve it?")]),
-      section("results", [draft("Only verified results.")]),
+      section("results", [
+        "- Natural-language search over 6,144 books, with category and mood filters.",
+        "- 1,857 uncategorised books labelled with a zero-shot classifier that scored 78% accuracy on a 600-book test set.",
+      ]),
       section("learned", [draft("What did this teach you about retrieval?")]),
     ],
   },
@@ -245,7 +268,7 @@ export const projects: Project[] = [
       { stage: "Receptionist view", tool: "Frontend · built" },
       { stage: "Doctor view", tool: "Frontend · built" },
       { stage: "API", tool: "NestJS · in progress" },
-      { stage: "Data", tool: draftTool("database") },
+      // Add a { stage: "Data", tool: "<database>" } step once it's decided.
     ],
     caseStudy: [
       section("problem", [
@@ -312,15 +335,17 @@ export const projects: Project[] = [
   },
 ];
 
-/** Marks an unknown tool on a plate. Shows "to confirm" until replaced. */
-function draftTool(what: string) {
-  return `${what} · to confirm`;
-}
+export const visibleCategories = categories.filter((c) => c.visible);
 
-export const getProject = (slug: string) =>
-  projects.find((p) => p.slug === slug && !p.placeholder);
+const isVisibleCategory = (id: CategoryId) => visibleCategories.some((c) => c.id === id);
 
-export const publishedProjects = projects.filter((p) => !p.placeholder);
+/** Real projects in visible categories: these get cards, case-study pages and sitemap entries. */
+export const publishedProjects = projects.filter((p) => !p.placeholder && isVisibleCategory(p.category));
+
+/** Everything the Work section may show, including reserved slots, in visible categories only. */
+export const visibleProjects = projects.filter((p) => isVisibleCategory(p.category));
+
+export const getProject = (slug: string) => publishedProjects.find((p) => p.slug === slug);
 
 export const projectsIn = (category: CategoryId) =>
   projects.filter((p) => p.category === category);

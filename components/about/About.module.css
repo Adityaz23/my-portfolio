@@ -81,6 +81,26 @@
 .org { color: var(--muted-strong); font-size: var(--text-sm); margin-top: 0.25rem; }
 .entryBody { color: var(--muted-strong); max-width: 34rem; }
 
+.entryPoints {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 34rem;
+  color: var(--muted-strong);
+}
+.entryPoints li {
+  position: relative;
+  padding-left: 1rem;
+}
+.entryPoints li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--olive);
+}
+
 @media (max-width: 900px) {
   .identity,
   .prose,

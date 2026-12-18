@@ -14,7 +14,15 @@
   color: var(--muted-strong);
 }
 
-.name { grid-column: 1 / span 4; color: var(--ink); }
+.name {
+  grid-column: 1 / span 4;
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  color: var(--ink);
+}
+.email { color: var(--muted-strong); }
+.email:hover { color: var(--ink); }
 
 .links {
   grid-column: 5 / span 4;

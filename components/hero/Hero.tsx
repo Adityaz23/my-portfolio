@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileText, Mail } from "lucide-react";
 import { profile, social } from "@/data/profile";
 import type { CategoryId } from "@/data/projects";
 import { selectWorkTab } from "@/lib/work-tab";
@@ -43,11 +43,7 @@ export function Hero({ lines }: { lines: HeroIndexLine[] }) {
           transition={{ duration: 0.9, ease, delay: 0.1 }}
         >
           <div>
-            <dt>Name</dt>
-            <dd>{profile.name}</dd>
-          </div>
-          <div>
-            <dt>Role</dt>
+            <dt>Now</dt>
             <dd>
               {profile.role}, {profile.company}
             </dd>
@@ -56,7 +52,17 @@ export function Hero({ lines }: { lines: HeroIndexLine[] }) {
             <dt>Based in</dt>
             <dd>{profile.location}</dd>
           </div>
-          <div>
+          {profile.email && (
+            <div className={styles.metaWide}>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${profile.email}`} className={`draw-underline ${styles.metaLink}`}>
+                  {profile.email}
+                </a>
+              </dd>
+            </div>
+          )}
+          <div className={styles.metaWide}>
             <dt>Status</dt>
             <dd className={styles.status}>
               <span className={styles.dot} data-open={profile.status.open} aria-hidden="true" />
@@ -65,8 +71,21 @@ export function Hero({ lines }: { lines: HeroIndexLine[] }) {
           </div>
         </motion.dl>
 
-        <h1 id="hero-title" className={styles.headline}>
-          <span className="visually-hidden">{profile.name}: </span>
+        {/* The one-line answer to "who is this?" — the index below is navigation, not the title. */}
+        <motion.h1
+          id="hero-title"
+          className={styles.title}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease, delay: 0.15 }}
+        >
+          <span className={styles.titleName}>{profile.name}</span>,{" "}
+          {/* Lower-case only the first letter, so acronyms like "AI" survive. */}
+          {profile.headline.charAt(0).toLowerCase() + profile.headline.slice(1)}.
+          <span className={styles.titleSub}>Building production healthcare software at {profile.company}.</span>
+        </motion.h1>
+
+        <div className={styles.headline}>
           {lines.map((line, i) => (
             <a
               key={line.tab}
@@ -102,7 +121,7 @@ export function Hero({ lines }: { lines: HeroIndexLine[] }) {
               </motion.span>
             </a>
           ))}
-        </h1>
+        </div>
 
         <motion.div
           className={styles.lede}
@@ -122,11 +141,19 @@ export function Hero({ lines }: { lines: HeroIndexLine[] }) {
             >
               Explore my work
             </ButtonLink>
-            <ButtonLink href={profile.resume} download variant="outline" icon={<ArrowDown size={16} />}>
-              Download résumé
+            <ButtonLink href={profile.resume.href} newTab variant="outline" icon={<FileText size={16} />}>
+              Résumé (PDF)
             </ButtonLink>
           </div>
           <ul className={styles.socials} role="list">
+            {profile.email && (
+              <li>
+                <a href={`mailto:${profile.email}`}>
+                  <Mail size={15} aria-hidden="true" />
+                  <span className="draw-underline">Email</span>
+                </a>
+              </li>
+            )}
             <li>
               <a href={github.href} target="_blank" rel="noopener noreferrer">
                 <GitHubIcon size={15} />
@@ -152,7 +179,12 @@ export function Hero({ lines }: { lines: HeroIndexLine[] }) {
           aria-label="Currently working on"
         >
           <span className={styles.colophonLabel}>Currently</span>
-          <p>{profile.currently}</p>
+          <p>{profile.currently.text}</p>
+          <ul className={styles.colophonStack} role="list" aria-label="Stack">
+            {profile.currently.stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         </motion.aside>
       </div>
     </section>

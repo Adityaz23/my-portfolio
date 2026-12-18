@@ -4,3 +4,6 @@ out
 .env*.local
 *.tsbuildinfo
 .DS_Store
+
+# Source video for the Leap section; only the web encodes in public/video are committed
+video-source.*
