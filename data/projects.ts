@@ -4,7 +4,7 @@ import { draft, type Copy } from "./types";
 /* Categories — these drive the three tabs in Selected Work.           */
 /* ------------------------------------------------------------------ */
 
-export type CategoryId = "software" | "ai" | "data";
+export type CategoryId = "software" | "ai" | "ai-infra" | "data";
 
 export interface Category {
   id: CategoryId;
@@ -27,26 +27,20 @@ export const categories: Category[] = [
   },
   {
     id: "ai",
-    label: "AI / LLM Engineering",
-    short: "AI / LLM",
+    label: "LLM Engineering",
+    short: "LLM",
     blurb:
       "Retrieval pipelines, embeddings and model integrations — LLMs treated as one component in a larger system.",
     visible: true,
   },
-  /*
-   * Slot: AI Infrastructure — takes the third tab, where Data was.
-   * To add it: put "ai-infra" in CategoryId above and in isCategoryId (lib/work-tab.ts),
-   * uncomment this entry, add projects with category: "ai-infra", and add its hero
-   * index line in app/page.tsx.
-   *
-   * {
-   *   id: "ai-infra",
-   *   label: "AI Infrastructure",
-   *   short: "AI infra",
-   *   blurb: "Serving, evaluating and operating models: the systems around the model.",
-   *   visible: true,
-   * },
-   */
+  {
+    id: "ai-infra",
+    label: "AI Infrastructure",
+    short: "AI infra",
+    blurb:
+      "The layer under LLM features: retrieval, routing, failover, and the human checks that keep output safe to ship.",
+    visible: true,
+  },
   {
     id: "data",
     label: "Data Science / Analytics",
@@ -128,7 +122,7 @@ export const sectionTitles: Record<CaseStudySection["id"], string> = {
 };
 
 export const projects: Project[] = [
-  /* ---------------------------- AI / LLM ---------------------------- */
+  /* ------------------------- LLM Engineering ------------------------ */
   {
     slug: "video-transcriber",
     title: "Video Transcriber",
@@ -215,6 +209,144 @@ export const projects: Project[] = [
     ],
   },
 
+  /* ------------------------ AI Infrastructure ----------------------- */
+  {
+    slug: "policy-search",
+    title: "Policy Search",
+    category: "ai-infra",
+    summary:
+      "Retrieval-augmented answers over long policy documents. Keyword and vector search run side by side, their rankings are fused and reranked, and every answer cites its sources — or declines.",
+    status: "in-progress", // TODO: confirm status (built / in-progress / planned)
+    year: null, // TODO: add the year
+    stack: [], // TODO: add the stack you used (parser, embedding model, vector store, full-text index, reranker, LLM)
+    repo: null, // TODO: add the repository link
+    demo: null, // TODO: add a demo link if there is one
+    pipeline: [
+      { stage: "Query rewrite", tool: "Clean & expand" },
+      { stage: "Hybrid retrieval", tool: "BM25 + dense vector" },
+      { stage: "Fuse rankings", tool: "Reciprocal rank fusion" },
+      { stage: "Rerank", tool: "Cross-encoder" },
+      { stage: "Answer", tool: "LLM with citations" },
+    ],
+    caseStudy: [
+      section("problem", [
+        "Policy documents are long, numbered and full of defined terms. A question like “what does clause 4.2 say about refunds?” needs the exact clause, not a passage that merely sounds similar, and an answer nobody can trace back to the source isn't one you can act on.",
+      ]),
+      section("motivation", [draft("Why did you build this? Which documents, and who needed the answers?")]),
+      section("architecture", [
+        "Query path:",
+        "- The user's question is rewritten into a cleaner search query.",
+        "- Hybrid retrieval runs two searches at once: BM25 keyword search and dense vector search.",
+        "- Reciprocal rank fusion merges the two ranked lists into one.",
+        "- A cross-encoder reranks the merged candidates against the question.",
+        "- An LLM answers from the top passages and cites each one it used.",
+        "Ingestion path:",
+        "- Documents are parsed, then split into chunks that follow the document's own sections.",
+        "- Each chunk is embedded and written to both a vector index and a full-text index.",
+        "Key decisions:",
+        "- Keyword search catches what vector search misses: exact terms such as clause numbers and defined terms.",
+        "- Reciprocal rank fusion merges the two rankings by position, so the scores from BM25 and the vector index never need to be normalised against each other.",
+        "- Chunks follow the document's sections instead of a fixed token count, so a clause is never split from its heading.",
+        "- Every answer cites its sources. If no passage passes a relevance threshold, the system declines to answer instead of guessing.",
+      ]),
+      section("implementation", [
+        draft("Walk through one query end to end: how the rewrite works, how many candidates each search returns, the RRF constant, the relevance threshold and how you picked it."),
+      ]),
+      section("challenges", [draft("What was hard? e.g. parsing tables or numbered lists, tuning the threshold, citation accuracy.")]),
+      section("solutions", [draft("How did you solve each of those?")]),
+      section("results", [draft("Only add numbers you measured — e.g. retrieval hit rate on a test set, or how often it correctly declined.")]),
+      section("learned", [draft("What did this teach you about retrieval?")]),
+    ],
+  },
+  {
+    slug: "llm-gateway",
+    title: "LLM Gateway",
+    category: "ai-infra",
+    summary:
+      "One API in front of several model providers. Requests are routed by cost, latency and capability, and fail over to a second provider on timeouts, rate limits and server errors.",
+    status: "in-progress", // TODO: confirm status (built / in-progress / planned)
+    year: null, // TODO: add the year
+    stack: [], // TODO: add the stack you used (language/framework, providers, store for limits and usage logs)
+    repo: null, // TODO: add the repository link
+    demo: null, // TODO: add a demo link if there is one
+    pipeline: [
+      { stage: "Client", tool: "One unified API" },
+      { stage: "Gateway", tool: "Auth · rate limits" },
+      { stage: "Router", tool: "Cost · latency · capability" },
+      { stage: "Primary provider", tool: "First choice" },
+      { stage: "Fallback provider", tool: "On timeout · 429 · 5xx" },
+      { stage: "Normalise & log", tool: "One schema · usage" },
+    ],
+    caseStudy: [
+      section("problem", [
+        "Every model provider has its own API, its own limits and its own outages. An application that calls one provider directly inherits all of them: a rate limit or a bad hour at the provider becomes a bad hour for the product.",
+      ]),
+      section("motivation", [draft("Why did you build this? What was calling the models, and what went wrong without it?")]),
+      section("architecture", [
+        "- Clients call one unified API, whatever model ends up serving the request.",
+        "- The gateway authenticates the caller and applies rate limits.",
+        "- A router picks a provider based on cost, latency and the capability the request needs.",
+        "- The request goes to the primary provider. On a timeout, a 429 or a 5xx it moves to a fallback provider.",
+        "- A normaliser converts every provider's response into one schema, and usage is logged per request.",
+        "Key decisions:",
+        "- Each provider has its own circuit breaker, so a provider that keeps failing is skipped for a while instead of being retried on every request.",
+        "- Retries draw from a budget, so a provider outage can't turn into a retry storm that makes things worse.",
+        "- A streaming request falls back only before the first token. Once tokens have reached the client, switching providers would splice two different answers together.",
+        "- Every provider's response is mapped to one schema, so clients never branch on which provider answered.",
+      ]),
+      section("implementation", [
+        draft("Walk through one request end to end: how the router scores providers, the circuit-breaker thresholds, how the retry budget is sized, what is logged."),
+      ]),
+      section("challenges", [draft("What was hard? e.g. differences between providers' streaming formats, error codes, token counting.")]),
+      section("solutions", [draft("How did you solve each of those?")]),
+      section("results", [draft("Only add numbers you measured — e.g. fallback rate, added latency, cost difference.")]),
+      section("learned", [draft("What would you do differently next time?")]),
+    ],
+  },
+  {
+    slug: "reply-agent",
+    title: "Reply Agent",
+    category: "ai-infra",
+    summary:
+      "Drafts replies to inbound messages with an LLM, then waits for a person. Nothing is sent until a reviewer approves, edits or rejects the draft, and every edit is kept as feedback.",
+    status: "in-progress", // TODO: confirm status (built / in-progress / planned)
+    year: null, // TODO: add the year
+    stack: [], // TODO: add the stack you used (classifier, LLM, knowledge-base store, review UI, sending channel)
+    repo: null, // TODO: add the repository link
+    demo: null, // TODO: add a demo link if there is one
+    pipeline: [
+      { stage: "Inbound message", tool: "Received" },
+      { stage: "Classify", tool: "Intent · priority" },
+      { stage: "Context lookup", tool: "History + knowledge base" },
+      { stage: "Draft reply", tool: "LLM" },
+      { stage: "Human approval", tool: "Approve · edit · reject" },
+      { stage: "Send", tool: "Idempotent · logged" },
+    ],
+    caseStudy: [
+      section("problem", [
+        "An LLM can draft a reasonable reply in seconds, but a wrong reply sent to a customer can't be taken back. The useful version of a reply agent saves the writing time without ever letting the model talk to anyone on its own.",
+      ]),
+      section("motivation", [draft("Why did you build this? Which inbox or channel, and who reviews the drafts?")]),
+      section("architecture", [
+        "- An inbound message is classified by intent and priority.",
+        "- The agent looks up context: the conversation history and the knowledge base.",
+        "- An LLM drafts a reply from that context.",
+        "- A person approves, edits or rejects the draft.",
+        "- Only an approved reply is sent. Sending is idempotent and logged.",
+        "Key decisions:",
+        "- The agent has no way to send anything itself. Sending is reachable only from the approval step.",
+        "- When a reviewer edits a draft, the edit is stored next to the original as feedback, so you can see what the model got wrong.",
+        "- Sending is idempotent, so approving the same draft twice can't send it twice.",
+      ]),
+      section("implementation", [
+        draft("Walk through one message end to end: the classification labels, how context is retrieved, the prompt structure, how idempotency is enforced (e.g. a key per draft)."),
+      ]),
+      section("challenges", [draft("What was hard?")]),
+      section("solutions", [draft("How did you solve each of those?")]),
+      section("results", [draft("Only add numbers you measured — e.g. share of drafts approved without edits, time saved per reply.")]),
+      section("learned", [draft("What did reviewer edits teach you about the model's drafts?")]),
+    ],
+  },
   /* ---------------------------- Software ---------------------------- */
   {
     slug: "realtime-chat",

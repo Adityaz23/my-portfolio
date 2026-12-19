@@ -51,11 +51,13 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <p className={styles.summary}>{project.summary}</p>
 
-        <ul className={styles.stack} role="list" aria-label="Technologies">
-          {project.stack.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        {project.stack.length > 0 && (
+          <ul className={styles.stack} role="list" aria-label="Technologies">
+            {project.stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        )}
 
         {!isSlot && (
           <div className={styles.footer}>

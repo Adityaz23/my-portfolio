@@ -20,8 +20,8 @@ const label = (id: CategoryId) => categories.find((c) => c.id === id)!.label;
 const allHeroLines: HeroIndexLine[] = [
   { text: "Building software.", tab: "software", label: label("software"), detail: countLabel("software") },
   { text: "Exploring intelligence.", tab: "ai", label: label("ai"), detail: countLabel("ai") },
+  { text: "Keeping it reliable.", tab: "ai-infra", label: label("ai-infra"), detail: countLabel("ai-infra") },
   { text: "Making data useful.", tab: "data", label: label("data"), detail: countLabel("data") },
-  // Slot: AI Infrastructure — e.g. { text: "Running models in production.", tab: "ai-infra", … }
 ];
 const heroLines = allHeroLines.filter((l) => visibleCategories.some((c) => c.id === l.tab));
 

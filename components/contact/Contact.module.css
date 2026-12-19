@@ -16,7 +16,27 @@
   line-height: 0.92;
   letter-spacing: -0.02em;
   max-width: 13ch;
-  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+/* Headline on the left, glyph flower in the empty space to its right (over the channel column). */
+.top {
+  --top-gap: clamp(3rem, 6vw, 5.5rem);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin-bottom: var(--top-gap);
+}
+.headlineWrap {
+  grid-column: 1 / span 7;
+  position: relative;
+  z-index: 1;
+}
+.top .flower {
+  grid-column: 8 / -1;
+  align-self: stretch;
+  height: auto;
+  min-height: 22rem;
+  /* Reaches down through the gap so the stem stands on the channel list's top rule. */
+  margin-bottom: calc(var(--top-gap) * -1);
 }
 
 .grid {
@@ -177,4 +197,8 @@
 @media (max-width: 900px) {
   .primary,
   .channels { grid-column: 1 / -1; padding-right: 0; }
+  /* A smaller flower under the headline, above the email and the list. */
+  .headlineWrap,
+  .top .flower { grid-column: 1 / -1; }
+  .top .flower { min-height: 0; height: clamp(13rem, 60vw, 19rem); margin-top: 1.5rem; margin-bottom: 0; }
 }
