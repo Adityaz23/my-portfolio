@@ -48,7 +48,7 @@ export const techGroups: TechGroup[] = [
   },
   {
     id: "ai",
-    title: "AI / LLM engineering",
+    title: "LLM engineering",
     summary: "Building applications where a model is one part of a larger system.",
     items: [
       { name: "RAG", level: "built", note: "Retrieval over transcripts and book data." },

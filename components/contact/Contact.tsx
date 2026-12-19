@@ -1,9 +1,17 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { profile, social } from "@/data/profile";
 import { SocialIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/animations/Reveal";
 import { EmailCopy } from "./EmailCopy";
+import { GlyphFlower } from "./GlyphFlower";
 import styles from "./Contact.module.css";
+
+/** Source for the glyph flower. Until the file exists, the flower draws a procedural placeholder. */
+const FLOWER_IMAGE = "/images/contact-flower.png";
+// Checked at build time (this is a server component), so a missing file never causes a 404 in the browser.
+const flowerSrc = existsSync(path.join(process.cwd(), "public", FLOWER_IMAGE)) ? FLOWER_IMAGE : null;
 
 export function Contact() {
   const linkedin = social("linkedin");
@@ -16,11 +24,14 @@ export function Contact() {
           <span>Contact</span>
         </p>
 
-        <Reveal>
-          <h2 id="contact-title" className={styles.headline}>
-            Have something interesting to build?
-          </h2>
-        </Reveal>
+        <div className={styles.top}>
+          <Reveal className={styles.headlineWrap}>
+            <h2 id="contact-title" className={styles.headline}>
+              Have something interesting to build?
+            </h2>
+          </Reveal>
+          <GlyphFlower src={flowerSrc} className={styles.flower} />
+        </div>
 
         <div className={styles.grid}>
           <div className={styles.primary}>

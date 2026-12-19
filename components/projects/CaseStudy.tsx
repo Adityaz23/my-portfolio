@@ -77,10 +77,12 @@ export function CaseStudy({ project }: { project: Project }) {
                 <dd>{project.year}</dd>
               </div>
             )}
-            <div className={styles.metaWide}>
-              <dt>Stack</dt>
-              <dd>{project.stack.join(", ")}</dd>
-            </div>
+            {project.stack.length > 0 && (
+              <div className={styles.metaWide}>
+                <dt>Stack</dt>
+                <dd>{project.stack.join(", ")}</dd>
+              </div>
+            )}
             {(project.repo || project.demo) && (
             <div>
               <dt>Links</dt>

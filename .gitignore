@@ -7,3 +7,4 @@ out
 
 # Source video for the Leap section; only the web encodes in public/video are committed
 video-source.*
+next-env.d.ts

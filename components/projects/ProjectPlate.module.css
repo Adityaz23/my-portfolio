@@ -79,6 +79,16 @@
   text-align: right;
 }
 
+/*
+ * Card plate: steps share the height equally and type scales with the card's width,
+ * so a 4–6 step chain fits whether the grid has two columns or three.
+ */
+.plate[data-size="card"] { container-type: inline-size; }
+.plate[data-size="card"] .chain { gap: 0; padding-top: 0.5rem; }
+.plate[data-size="card"] .step { flex: 1 1 0; min-height: 0; max-height: 4.75rem; }
+.plate[data-size="card"] .step:not([data-last="true"])::after { height: 100%; }
+.plate[data-size="card"] .stage { font-size: clamp(1.05rem, 0.4rem + 3.6cqw, 1.6rem); }
+
 /* Large plate (case study): reads left-to-right on wide screens */
 .plate[data-size="large"] { aspect-ratio: auto; }
 .plate[data-size="large"] .chain { --chain-gap: 1.5rem; padding-block: 2rem 1rem; }
