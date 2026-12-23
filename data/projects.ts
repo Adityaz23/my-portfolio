@@ -133,7 +133,7 @@ export const projects: Project[] = [
     year: null, // TODO: add the year
     stack: ["Python", "Faster-Whisper", "Sarvam API", "yt-dlp", "pydub", "ChromaDB", "Groq"],
     repo: "https://github.com/Adityaz23/Video-Transcriber",
-    demo: null,
+    demo: "https://video-transcribe.streamlit.app/",
     pipeline: [
       { stage: "Fetch", tool: "yt-dlp" },
       { stage: "Chunk audio", tool: "pydub" },
@@ -177,8 +177,8 @@ export const projects: Project[] = [
     status: "built",
     year: null, // TODO
     stack: ["Python", "Gradio", "ChromaDB", "Hugging Face embeddings", "Groq"],
-    repo: "https://github.com/Adityaz23/books",
-    demo: null, // TODO: add a Hugging Face Space link if you deploy it
+    repo: "https://github.com/Adityaz23/books-recommendation",
+    demo: "https://huggingface.co/spaces/Adityaz23/book-recommendation",
     pipeline: [
       { stage: "Book data", tool: "6,144 books" },
       { stage: "Embed", tool: "Hugging Face" },
